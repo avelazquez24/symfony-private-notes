@@ -1,0 +1,7 @@
+192.168.65.1 - - [09/May/2026:19:29:15 +0000] "GET /register HTTP/1.1" 404 530 "-" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36"
+192.168.65.1 - - [09/May/2026:19:29:15 +0000] "GET /favicon.ico HTTP/1.1" 404 529 "http://localhost:8080/register" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36"
+192.168.65.1 - - [09/May/2026:19:29:24 +0000] "GET /register HTTP/1.1" 404 530 "-" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36"
+192.168.65.1 - - [09/May/2026:19:30:16 +0000] "-" 408 0 "-" "-"
+192.168.65.1 - - [09/May/2026:19:30:36 +0000] "GET /register HTTP/1.1" 404 530 "-" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36"
+192.168.65.1 - - [09/May/2026:19:30:38 +0000] "GET /register HTTP/1.1" 404 529 "-" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36"
+192.168.65.1 - - [09/May/2026:19:31:28 +0000] "-" 408 0 "-" "-"

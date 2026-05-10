@@ -1,0 +1,26 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}
+    Note privée
+{% endblock %}
+
+{% block body %}
+
+    <h1>Note privée</h1>
+
+    <p>Cette note est privée. Entrez le mot de passe pour la consulter.</p>
+
+    {% if error %}
+        <p style="color: red;">{{ error }}</p>
+    {% endif %}
+
+    <form method="post">
+        <label for="private_password">Mot de passe</label>
+        <input type="text" id="private_password" name="private_password" maxlength="4" required>
+
+        <button type="submit">Débloquer</button>
+    </form>
+
+    <a href="{{ path('home') }}">Retour à l'accueil</a>
+
+{% endblock %}

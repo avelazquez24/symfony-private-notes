@@ -1,0 +1,36 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}
+    Accueil
+{% endblock %}
+
+{% block body %}
+
+    <h1>Notes publiques</h1>
+
+    {% for note in notes %}
+
+        <div style="margin-bottom: 20px; border: 1px solid black; padding: 10px;">
+
+            <h2>{{ note.title }}</h2>
+
+            <p>{{ note.content }}</p>
+
+            <p>
+                Public :
+                {% if note.isPublic %}
+                    Oui
+                {% else %}
+                    Non
+                {% endif %}
+            </p>
+
+        </div>
+
+    {% else %}
+
+        <p>Aucune note publique trouvée.</p>
+
+    {% endfor %}
+
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}
+    Mon profil
+{% endblock %}
+
+{% block body %}
+
+    <h1>Mon profil</h1>
+
+    <p><strong>Email :</strong> {{ user.email }}</p>
+    <p><strong>Pseudo :</strong> {{ user.pseudo }}</p>
+
+    <h2>Mes notes</h2>
+
+    {% for note in notes %}
+        <div style="margin-bottom: 20px; border: 1px solid black; padding: 10px;">
+            <h3>{{ note.title }}</h3>
+            <p>{{ note.content }}</p>
+            <p>
+                Public :
+                {% if note.isPublic %}
+                    Oui
+                {% else %}
+                    Non
+                {% endif %}
+            </p>
+            <a href="{{ path('app_note_show', {'id': note.id}) }}">Voir</a>
+            <a href="{{ path('app_note_edit', {'id': note.id}) }}">Éditer</a>
+        </div>
+    {% else %}
+        <p>Vous n'avez pas encore écrit de notes.</p>
+    {% endfor %}
+
+{% endblock %}
