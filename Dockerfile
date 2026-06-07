@@ -18,4 +18,14 @@ RUN apt-get install -y nodejs
 RUN a2enmod rewrite
 RUN service apache2 restart
 
+#ENV APACHE_DOCUMENT_ROOT /var/www/html/app/public
+ENV APACHE_DOCUMENT_ROOT /var/www/html/public
+
+RUN sed -ri -e 's!/var/www/html!${APACHE_DOCUMENT_ROOT}!g' /etc/apache2/sites-available/000-default.conf
+#RUN echo '<Directory /var/www/html/app/public>' >> /etc/apache2/apache2.conf
+RUN echo '<Directory /var/www/html/public>' >> /etc/apache2/apache2.conf
+RUN echo '    AllowOverride All' >> /etc/apache2/apache2.conf
+RUN echo '    Require all granted' >> /etc/apache2/apache2.conf
+RUN echo '</Directory>' >> /etc/apache2/apache2.conf
+
 EXPOSE 80
