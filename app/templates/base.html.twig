@@ -2,7 +2,7 @@
 <html>
 <head>
     <meta charset="UTF-8">
-    <title>{% block title %}Welcome!{% endblock %}</title>
+    <title>{% block title %}Symfony Notes{% endblock %}</title>
 
     {% block stylesheets %}
         {{ encore_entry_link_tags('app') }}
@@ -14,53 +14,31 @@
 </head>
 
 <body class="bg-light">
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="{{ path('home') }}">Symfony Notes</a>
 
-<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
-    <div class="container-fluid">
-
-        <a class="navbar-brand" href="{{ path('home') }}">
-            Symfony Notes
-        </a>
-
-        <div class="navbar-nav">
-
-            <a class="nav-link" href="{{ path('home') }}">
-                Home
-            </a>
+        <div class="navbar-nav ms-auto">
+            <a class="nav-link" href="{{ path('home') }}">Home</a>
 
             {% if app.user %}
-
-                <a class="nav-link" href="{{ path('app_note_index') }}">
-                    Mes notes
-                </a>
-
-                <a class="nav-link" href="{{ path('app_profile') }}">
-                    Profil
-                </a>
-
-                <a class="nav-link" href="{{ path('app_logout') }}">
-                    Logout
-                </a>
-
+                <a class="nav-link" href="{{ path('app_note_index') }}">Mes notes</a>
+                <a class="nav-link" href="{{ path('app_profile') }}">Profil</a>
+                <a class="nav-link text-danger" href="{{ path('app_logout') }}">Logout</a>
             {% else %}
-
-                <a class="nav-link" href="{{ path('app_login') }}">
-                    Login
-                </a>
-
-                <a class="nav-link" href="{{ path('app_register') }}">
-                    Register
-                </a>
-
+                <a class="nav-link" href="{{ path('app_login') }}">Login</a>
+                <a class="nav-link" href="{{ path('app_register') }}">Register</a>
             {% endif %}
-
         </div>
     </div>
 </nav>
 
-<div class="container mt-5">
+<main class="container py-5">
     {% block body %}{% endblock %}
-</div>
+</main>
 
+<footer class="text-center text-muted py-4">
+    <small>Symfony Notes — Projet final</small>
+</footer>
 </body>
 </html>
