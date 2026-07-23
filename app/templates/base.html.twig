@@ -24,6 +24,7 @@
             {% if app.user %}
                 <a class="nav-link" href="{{ path('app_note_index') }}">Mes notes</a>
                 <a class="nav-link" href="{{ path('app_profile') }}">Profil</a>
+                <a class="nav-link" href="{{ path('app_profile_edit') }}">Éditer profil</a>
                 <a class="nav-link text-danger" href="{{ path('app_logout') }}">Logout</a>
             {% else %}
                 <a class="nav-link" href="{{ path('app_login') }}">Login</a>
@@ -34,6 +35,14 @@
 </nav>
 
 <main class="container py-5">
+    {% for label, messages in app.flashes %}
+        {% for message in messages %}
+            <div class="alert alert-{{ label == 'error' ? 'danger' : label }}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endfor %}
+
     {% block body %}{% endblock %}
 </main>
 

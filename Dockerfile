@@ -28,4 +28,9 @@ RUN echo '    AllowOverride All' >> /etc/apache2/apache2.conf
 RUN echo '    Require all granted' >> /etc/apache2/apache2.conf
 RUN echo '</Directory>' >> /etc/apache2/apache2.conf
 
+COPY entrypoint.sh /usr/local/bin/entrypoint.sh
+RUN chmod +x /usr/local/bin/entrypoint.sh
+ENTRYPOINT ["entrypoint.sh"]
+CMD ["apache2-foreground"]
+
 EXPOSE 80

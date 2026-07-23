@@ -26,9 +26,20 @@
         </tbody>
     </table>
 
+    {% if note.relatedNotes|length > 0 %}
+        <h2>Notes liées</h2>
+        <ul>
+            {% for relatedNote in note.relatedNotes %}
+                <li><a href="{{ path('app_note_show', {'id': relatedNote.id}) }}">{{ relatedNote.title }}</a></li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+
     <a href="{{ path('app_note_index') }}">back to list</a>
 
-    <a href="{{ path('app_note_edit', {'id': note.id}) }}">edit</a>
+    {% if app.user and note.user == app.user %}
+        <a href="{{ path('app_note_edit', {'id': note.id}) }}">edit</a>
 
-    {{ include('note/_delete_form.html.twig') }}
+        {{ include('note/_delete_form.html.twig') }}
+    {% endif %}
 {% endblock %}

@@ -33,7 +33,9 @@ final class NoteController extends AbstractController
         $note = new Note();
         $note->setUser($this->getUser());
 
-        $form = $this->createForm(NoteType::class, $note);
+        $form = $this->createForm(NoteType::class, $note, [
+            'user' => $this->getUser(),
+        ]);
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
@@ -93,10 +95,15 @@ final class NoteController extends AbstractController
     public function edit(Request $request, Note $note, EntityManagerInterface $entityManager): Response
     {
         if ($note->getUser() !== $this->getUser()) {
-            throw $this->createAccessDeniedException();
+            $this->addFlash('error', "Vous n'êtes pas autorisé à modifier cette note.");
+
+            return $this->redirectToRoute('app_note_index', [], Response::HTTP_SEE_OTHER);
         }
 
-        $form = $this->createForm(NoteType::class, $note);
+        $form = $this->createForm(NoteType::class, $note, [
+            'user' => $this->getUser(),
+            'current_note' => $note,
+        ]);
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
@@ -111,12 +118,14 @@ final class NoteController extends AbstractController
         ]);
     }
 
-    #[Route('/{id}', name: 'app_note_delete', methods: ['POST'])]
+    #[Route('/{id}/delete', name: 'app_note_delete', methods: ['POST'])]
     #[IsGranted('ROLE_USER')]
     public function delete(Request $request, Note $note, EntityManagerInterface $entityManager): Response
     {
         if ($note->getUser() !== $this->getUser()) {
-            throw $this->createAccessDeniedException();
+            $this->addFlash('error', "Vous n'êtes pas autorisé à supprimer cette note.");
+
+            return $this->redirectToRoute('app_note_index', [], Response::HTTP_SEE_OTHER);
         }
 
         if ($this->isCsrfTokenValid('delete'.$note->getId(), $request->getPayload()->getString('_token'))) {

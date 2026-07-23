@@ -3,8 +3,12 @@
 namespace App\Entity;
 
 use App\Repository\NoteRepository;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Validator\Context\ExecutionContextInterface;
+use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Entity(repositoryClass: NoteRepository::class)]
 class Note
@@ -29,6 +33,53 @@ class Note
 
     #[ORM\Column(length: 4, nullable: true)]
     private ?string $privatePassword = null;
+
+    /**
+     * @var Collection<int, Note>
+     */
+    #[ORM\ManyToMany(targetEntity: self::class)]
+    #[ORM\JoinTable(name: 'note_related_note')]
+    #[ORM\JoinColumn(name: 'note_id', referencedColumnName: 'id', onDelete: 'CASCADE')]
+    #[ORM\InverseJoinColumn(name: 'related_note_id', referencedColumnName: 'id', onDelete: 'CASCADE')]
+    private Collection $relatedNotes;
+
+    public function __construct()
+    {
+        $this->relatedNotes = new ArrayCollection();
+    }
+
+    #[Assert\Callback]
+    public function validatePrivatePassword(ExecutionContextInterface $context): void
+    {
+        if ($this->isPublic) {
+            if (null !== $this->privatePassword && '' !== $this->privatePassword) {
+                $context->buildViolation('Une note publique ne peut pas avoir de mot de passe.')
+                    ->atPath('privatePassword')
+                    ->addViolation();
+            }
+
+            return;
+        }
+
+        $password = $this->privatePassword ?? '';
+
+        if ('' === $password) {
+            $context->buildViolation('Une note privée doit avoir un mot de passe.')
+                ->atPath('privatePassword')
+                ->addViolation();
+
+            return;
+        }
+
+        $letterCount = preg_match_all('/[A-Za-z]/', $password);
+        $digitCount = preg_match_all('/[0-9]/', $password);
+
+        if (4 !== \strlen($password) || 2 !== $letterCount || 2 !== $digitCount) {
+            $context->buildViolation('Le mot de passe doit contenir exactement 4 caractères : 2 lettres et 2 chiffres.')
+                ->atPath('privatePassword')
+                ->addViolation();
+        }
+    }
 
     public function getId(): ?int
     {
@@ -91,6 +142,34 @@ class Note
     public function setPrivatePassword(?string $privatePassword): static
     {
         $this->privatePassword = $privatePassword;
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, Note>
+     */
+    public function getRelatedNotes(): Collection
+    {
+        return $this->relatedNotes;
+    }
+
+    public function addRelatedNote(Note $relatedNote): static
+    {
+        if ($relatedNote === $this) {
+            return $this;
+        }
+
+        if (!$this->relatedNotes->contains($relatedNote)) {
+            $this->relatedNotes->add($relatedNote);
+        }
+
+        return $this;
+    }
+
+    public function removeRelatedNote(Note $relatedNote): static
+    {
+        $this->relatedNotes->removeElement($relatedNote);
 
         return $this;
     }
